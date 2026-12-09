@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>InvisibleDetector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <h1>InvisibleDetector</h1>
+    <p class="subtitle">Поиск невидимых Unicode-символов</p>
+  </header>
+
+  <section class="actions">
+    <button id="btnScanPage" class="btn btn-primary">Сканировать</button>
+    <button id="btnCleanPage" class="btn btn-accent">Очистить страницу</button>
+    <button id="btnCleanSelection" class="btn">Очистить выделение</button>
+  </section>
+
+  <section class="stats" id="stats" hidden>
+    <div class="stat-card">
+      <span class="stat-label">Всего символов</span>
+      <span class="stat-value" id="statTotal">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Невидимых</span>
+      <span class="stat-value" id="statInvisible">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Уникальных</span>
+      <span class="stat-value" id="statUnique">0</span>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <h2>Найденные символы</h2>
+    <ul class="char-list" id="charList"></ul>
+  </section>
+
+  <section class="manual">
+    <h2>Ручная проверка</h2>
+    <textarea id="manualInput" placeholder="Вставьте текст для проверки..."></textarea>
+    <div class="manual-actions">
+      <button id="btnAnalyze" class="btn btn-primary">Анализировать</button>
+      <button id="btnClean" class="btn btn-accent">Очистить</button>
+      <button id="btnCopy" class="btn">Копировать</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../js/detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
